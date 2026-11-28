@@ -1,7 +1,7 @@
 # smaports
 
 Port definitions for the **SmechMobile Coalition**: device, kernel and UI
-packages that land in SmechMobile and do **not** go to postmarketOS/Nura.
+packages that land in SmechMobile and are not sent upstream to other projects.
 
 Original upstream trees live in
 [`pmaports`](https://github.com/SmechMobile-Coalition/pmaports). Our own work

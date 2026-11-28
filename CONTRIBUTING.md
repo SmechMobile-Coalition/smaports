@@ -62,7 +62,7 @@ of new files.
 Work that modifies or derives from upstream code keeps the upstream license, and
 upstream authors and license headers stay as they are. For example, Linux kernel
 files and patches stay GPL-2.0-only, and files derived from MIT-licensed
-pmaports packaging keep their MIT notice. Code with no clear license can't be
+original packaging keep their MIT notice. Code with no clear license can't be
 accepted.
 
 ## Sending things upstream

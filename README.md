@@ -31,3 +31,5 @@ before contributing.
 - Every commit is signed off (`git commit -s`).
 - AI assistance is disclosed per commit with an `Assisted-by:` line.
 - Upstream authorship and licenses are kept. See `PROVENANCE.md`.
+
+To submit a port, read [`CONTRIBUTING.md`](CONTRIBUTING.md).

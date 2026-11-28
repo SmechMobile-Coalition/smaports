@@ -55,11 +55,15 @@ Signed-off-by: Your Name <you@example.com>
 
 ## Licensing
 
-Your code keeps its license. Upstream code keeps its upstream license. The
-license for **new original files** is still being decided by the organization
-owner; it is the one open item in `org-policy`. Until it is decided, new files
-carry the license of the project they modify (for example GPL-2.0 for Linux
-kernel files).
+New original work for ports in this repository is licensed under
+**GPL-3.0-or-later**. Put `SPDX-License-Identifier: GPL-3.0-or-later` at the top
+of new files.
+
+Work that modifies or derives from upstream code keeps the upstream license, and
+upstream authors and license headers stay as they are. For example, Linux kernel
+files and patches stay GPL-2.0-only, and files derived from MIT-licensed
+pmaports packaging keep their MIT notice. Code with no clear license can't be
+accepted.
 
 ## Sending things upstream
 

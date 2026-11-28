@@ -18,4 +18,5 @@
 - [ ] Upstream authors and license files are kept.
 - [ ] No secrets, personal data, or non-redistributable firmware or binaries.
 - [ ] Every part of this has a clear license.
+- [ ] New original files are `GPL-3.0-or-later` (with an SPDX header); anything derived from upstream keeps its upstream license.
 - [ ] I read [`CONTRIBUTING.md`](../CONTRIBUTING.md) and [`org-policy`](https://github.com/SmechMobile-Coalition/org-policy).

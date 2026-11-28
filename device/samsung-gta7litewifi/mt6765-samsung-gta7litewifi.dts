@@ -1,0 +1,212 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Samsung Galaxy Tab A7 Lite Wi-Fi (SM-T220).
+ *
+ * Built on the MT6765 SoC description by Arseniy Velikanov and others
+ * (github.com/TheKnightSky/linux-mt6765, branch mt6765-devel).
+ * Board data (reserved memory, scanout buffer, pstore) was read from the
+ * stock Samsung device tree and from the running tablet.
+ */
+
+/dts-v1/;
+#include "mt6765.dtsi"
+
+/ {
+	model = "Samsung Galaxy Tab A7 Lite (SM-T220)";
+	compatible = "samsung,gta7litewifi", "mediatek,mt6765";
+	chassis-type = "tablet";
+
+	aliases {
+		serial0 = &uart0;
+		mmc0 = &mmc0;
+	};
+
+	chosen {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		/* Scanout buffer left running by the bootloader (mtkfb):
+		 * 800x1340, stride 3200 bytes, R at bit 0, A at bit 24. */
+		framebuffer0: framebuffer@79da0000 {
+			compatible = "simple-framebuffer";
+			reg = <0 0x79da0000 0 0x418000>;
+			width = <800>;
+			height = <1340>;
+			stride = <3200>;
+			format = "a8b8g8r8";
+			memory-region = <&framebuffer_reserved>;
+		};
+	};
+
+	/* 3 GiB per androidboot.ddr_size=3072MB. The shared dtsi leaves the
+	 * size to the bootloader, which cannot be relied on here. */
+	memory@40000000 {
+		device_type = "memory";
+		reg = <0 0x40000000 0 0xc0000000>;
+	};
+
+	/* The Samsung bootloader leaves CNTFRQ unset; the stock tree gives
+	 * the architected timer its 13 MHz rate explicitly. */
+	timer {
+		clock-frequency = <13000000>;
+	};
+
+	/*
+	 * Every carve-out the Samsung bootloader, TEE, SCP, SSPM and modem
+	 * set up. Linux must never map or touch these: the EMI MPU faults on
+	 * any access, which is what took the vendor Wi-Fi driver down.
+	 */
+	reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		sec-log@46c00000 {
+			reg = <0 0x46c00000 0 0x200000>;
+			no-map;
+		};
+		sec-lastklog@46e00000 {
+			reg = <0 0x46e00000 0 0x200000>;
+			no-map;
+		};
+		sec-logger@47000000 {
+			reg = <0 0x47000000 0 0x400000>;
+			no-map;
+		};
+		sec-autocomment@47400000 {
+			reg = <0 0x47400000 0 0x10000>;
+			no-map;
+		};
+		sec-extrainfo@47410000 {
+			reg = <0 0x47410000 0 0x1f0000>;
+			no-map;
+		};
+		dtb-mrdump@47880000 {
+			reg = <0 0x47880000 0 0x80000>;
+			no-map;
+		};
+		ram-console@47c80000 {
+			reg = <0 0x47c80000 0 0x10000>;
+			no-map;
+		};
+		/* Same region the stock boot arguments give to ramoops. */
+		ramoops@47c90000 {
+			compatible = "ramoops";
+			reg = <0 0x47c90000 0 0xe0000>;
+			console-size = <0x40000>;
+			pmsg-size = <0x10000>;
+			record-size = <0x20000>;
+			no-map;
+		};
+		minirdump@47d70000 {
+			reg = <0 0x47d70000 0 0x10000>;
+			no-map;
+		};
+		atf-reserved@47d80000 {
+			reg = <0 0x47d80000 0 0x50000>;
+			no-map;
+		};
+		pl-bootarg@47dd0000 {
+			reg = <0 0x47dd0000 0 0x200000>;
+			no-map;
+		};
+		lk-mrdump@48000000 {
+			reg = <0 0x48000000 0 0x400000>;
+			no-map;
+		};
+		spm@77ff0000 {
+			reg = <0 0x77ff0000 0 0x10000>;
+			no-map;
+		};
+		framebuffer_reserved: framebuffer@79da0000 {
+			reg = <0 0x79da0000 0 0xe60000>;
+			no-map;
+		};
+		tee-secmem@7ac00000 {
+			reg = <0 0x7ac00000 0 0x400000>;
+			no-map;
+		};
+		tee-reserved@7ba00000 {
+			reg = <0 0x7ba00000 0 0x4000000>;
+			no-map;
+		};
+		gz-log@7fa00000 {
+			reg = <0 0x7fa00000 0 0x41000>;
+			no-map;
+		};
+		sspm@7fb00000 {
+			reg = <0 0x7fb00000 0 0xc0000>;
+			no-map;
+		};
+		log-store@7fbc0000 {
+			reg = <0 0x7fbc0000 0 0x40000>;
+			no-map;
+		};
+		gz@7fc00000 {
+			reg = <0 0x7fc00000 0 0x400000>;
+			no-map;
+		};
+		scp@9f900000 {
+			reg = <0 0x9f900000 0 0x600000>;
+			no-map;
+		};
+		ccci-tag@9fff0000 {
+			reg = <0 0x9fff0000 0 0x10000>;
+			no-map;
+		};
+		atf-log@bff30000 {
+			reg = <0 0xbff30000 0 0x40000>;
+			no-map;
+		};
+		atf-ramdump@bff70000 {
+			reg = <0 0xbff70000 0 0x80000>;
+			no-map;
+		};
+		dramc-rk0@bffff000 {
+			reg = <0 0xbffff000 0 0x1000>;
+			no-map;
+		};
+		dramc-rk1@fffff000 {
+			reg = <0 0xfffff000 0 0x1000>;
+			no-map;
+		};
+	};
+};
+
+&uart0 {
+	status = "okay";
+};
+
+&mmc0 {
+	/*
+	 * The shared dtsi takes CLK_TOP_MSDC50_0 from &infracfg, but it is a
+	 * topckgen clock. Use the topckgen mux, as the mt8183 description does.
+	 * To be confirmed on hardware.
+	 */
+	clocks = <&topckgen CLK_TOP_MSDC50_0_SEL>,
+		 <&infracfg CLK_IFR_MSDC0>,
+		 <&infracfg CLK_IFR_MSDC0_SRC>;
+	clock-names = "source", "hclk", "source_cg";
+
+	bus-width = <8>;
+	max-frequency = <200000000>;
+	mmc-hs200-1_8v;
+	mmc-ddr-1_8v;
+	cap-mmc-highspeed;
+	non-removable;
+	no-sd;
+	no-sdio;
+	/* No vmmc/vqmmc yet: the MT6357 PMIC is not described, and the
+	 * bootloader has already powered the eMMC. */
+	status = "okay";
+};
+
+&u2phy {
+	status = "okay";
+};
+
+&usb2 {
+	dr_mode = "peripheral";
+	status = "okay";
+};

@@ -1,0 +1,80 @@
+From 5dc9ad49481a38ede1bf830f42e47e47fae0c809 Mon Sep 17 00:00:00 2001
+From: Arseniy Velikanov <me@adomerle.xyz>
+Date: Wed, 3 Jan 2024 06:33:04 +0400
+Subject: [PATCH] dt-bindings: power: Add binding for MediaTek MT6765 power
+ controller
+
+Add DT binding for MediaTek MT6765 SCPSYS power controller.
+
+Signed-off-by: Arseniy Velikanov <me@adomerle.xyz>
+---
+ .../power/mediatek,power-controller.yaml        |  2 ++
+ .../dt-bindings/power/mediatek,mt6765-power.h   | 17 +++++++++++++++++
+ include/dt-bindings/power/mt6765-power.h        | 14 --------------
+ 3 files changed, 19 insertions(+), 14 deletions(-)
+ create mode 100644 include/dt-bindings/power/mediatek,mt6765-power.h
+ delete mode 100644 include/dt-bindings/power/mt6765-power.h
+
+diff --git a/Documentation/devicetree/bindings/power/mediatek,power-controller.yaml b/Documentation/devicetree/bindings/power/mediatek,power-controller.yaml
+index 07f046277f8a6a..2914ef0c6ac392 100644
+--- a/Documentation/devicetree/bindings/power/mediatek,power-controller.yaml
++++ b/Documentation/devicetree/bindings/power/mediatek,power-controller.yaml
+@@ -24,6 +24,7 @@ properties:
+   compatible:
+     enum:
+       - mediatek,mt6735-power-controller
++      - mediatek,mt6765-power-controller
+       - mediatek,mt6795-power-controller
+       - mediatek,mt6893-power-controller
+       - mediatek,mt8167-power-controller
+@@ -101,6 +102,7 @@ $defs:
+       reg:
+         description: |
+           Power domain index. Valid values are defined in:
++              "include/dt-bindings/power/mediatek,mt6765-power.h" - for MT6765 type power domain.
+               "include/dt-bindings/power/mt6795-power.h" - for MT8167 type power domain.
+               "include/dt-bindings/power/mediatek,mt6893-power.h" - for MT6893 type power domain.
+               "include/dt-bindings/power/mt8167-power.h" - for MT8167 type power domain.
+diff --git a/include/dt-bindings/power/mediatek,mt6765-power.h b/include/dt-bindings/power/mediatek,mt6765-power.h
+new file mode 100644
+index 00000000000000..ff1ec09f753172
+--- /dev/null
++++ b/include/dt-bindings/power/mediatek,mt6765-power.h
+@@ -0,0 +1,17 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _DT_BINDINGS_POWER_MT6765_POWER_H
++#define _DT_BINDINGS_POWER_MT6765_POWER_H
++
++#define MT6765_POWER_DOMAIN_MD1                 0
++#define MT6765_POWER_DOMAIN_CONN                1
++#define MT6765_POWER_DOMAIN_DPY                 2
++#define MT6765_POWER_DOMAIN_DISP                3
++#define MT6765_POWER_DOMAIN_MFG                 4
++#define MT6765_POWER_DOMAIN_ISP                 5
++#define MT6765_POWER_DOMAIN_IFR                 6
++#define MT6765_POWER_DOMAIN_MFG_CORE0           7
++#define MT6765_POWER_DOMAIN_MFG_ASYNC           8
++#define MT6765_POWER_DOMAIN_CAM                 9
++#define MT6765_POWER_DOMAIN_VCODEC              10
++
++#endif /* _DT_BINDINGS_POWER_MT6765_POWER_H */
+diff --git a/include/dt-bindings/power/mt6765-power.h b/include/dt-bindings/power/mt6765-power.h
+deleted file mode 100644
+index d347b4ee9eed71..00000000000000
+--- a/include/dt-bindings/power/mt6765-power.h
++++ /dev/null
+@@ -1,14 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
+-#ifndef _DT_BINDINGS_POWER_MT6765_POWER_H
+-#define _DT_BINDINGS_POWER_MT6765_POWER_H
+-
+-#define MT6765_POWER_DOMAIN_CONN		0
+-#define MT6765_POWER_DOMAIN_MM			1
+-#define MT6765_POWER_DOMAIN_MFG_ASYNC		2
+-#define MT6765_POWER_DOMAIN_ISP			3
+-#define MT6765_POWER_DOMAIN_MFG			4
+-#define MT6765_POWER_DOMAIN_MFG_CORE0		5
+-#define MT6765_POWER_DOMAIN_CAM			6
+-#define MT6765_POWER_DOMAIN_VCODEC		7
+-
+-#endif /* _DT_BINDINGS_POWER_MT6765_POWER_H */

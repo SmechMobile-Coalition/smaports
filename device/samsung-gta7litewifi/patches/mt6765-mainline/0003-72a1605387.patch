@@ -1,0 +1,32 @@
+From 72a1605387baa5820b086743c57f11cc157fd9a0 Mon Sep 17 00:00:00 2001
+From: Arseniy Velikanov <me@adomerle.xyz>
+Date: Wed, 3 Jan 2024 06:12:49 +0400
+Subject: [PATCH] dt-bindings: mmc: mtk-sd: Add compatible string for MT6765
+
+Add a compatible string for MT6765 MSDC Controller.
+
+Signed-off-by: Arseniy Velikanov <me@adomerle.xyz>
+---
+ Documentation/devicetree/bindings/mmc/mtk-sd.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/mmc/mtk-sd.yaml b/Documentation/devicetree/bindings/mmc/mtk-sd.yaml
+index eb3755bdfdf7e0..233c930b59cbf1 100644
+--- a/Documentation/devicetree/bindings/mmc/mtk-sd.yaml
++++ b/Documentation/devicetree/bindings/mmc/mtk-sd.yaml
+@@ -16,6 +16,7 @@ properties:
+       - enum:
+           - mediatek,mt2701-mmc
+           - mediatek,mt2712-mmc
++          - mediatek,mt6765-mmc
+           - mediatek,mt6779-mmc
+           - mediatek,mt6795-mmc
+           - mediatek,mt7620-mmc
+@@ -183,6 +184,7 @@ allOf:
+         compatible:
+           enum:
+             - mediatek,mt2701-mmc
++            - mediatek,mt6765-mmc
+             - mediatek,mt6779-mmc
+             - mediatek,mt6795-mmc
+             - mediatek,mt7620-mmc
